@@ -1,0 +1,278 @@
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344] 
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344]        █     █     █▄   ▄█
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 1.3.1.dev0
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344]   █▄█▀ █     █     █     █  model   /home/user/workspace/versions/vLLM-Pascal/models/text-only-35b/Qwen3.6-35B-A3B-abliterated-v4-Q8_0.gguf
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:344] 
+(APIServer pid=6796) INFO 12-08 21:43:49 [utils.py:278] non-default args: {'model_tag': '/home/user/workspace/versions/vLLM-Pascal/models/text-only-35b/Qwen3.6-35B-A3B-abliterated-v4-Q8_0.gguf', 'host': '127.0.0.1', 'port': 8087, 'model': '/home/user/workspace/versions/vLLM-Pascal/models/text-only-35b/Qwen3.6-35B-A3B-abliterated-v4-Q8_0.gguf', 'dtype': 'float16', 'max_model_len': 25000, 'enforce_eager': True, 'served_model_name': ['Qwen3.6-35B-A3B-Q8_0'], 'attention_backend': 'TRITON_ATTN', 'distributed_executor_backend': 'mp', 'pipeline_parallel_size': 6, 'gpu_memory_utilization': 0.95, 'max_num_batched_tokens': 512, 'max_num_seqs': 1, 'enable_chunked_prefill': True}
+(APIServer pid=6796) INFO 12-08 21:43:50 [model.py:650] Resolved architecture: Qwen3_5MoeForCausalLM
+(APIServer pid=6796) INFO 12-08 21:43:50 [model.py:1840] Using max model len 25000
+(APIServer pid=6796) INFO 12-08 21:43:50 [scheduler.py:354] Chunked prefill is enabled with max_num_batched_tokens=512.
+(APIServer pid=6796) INFO 12-08 21:43:51 [vllm.py:1454] Asynchronous scheduling is enabled.
+(APIServer pid=6796) WARNING 12-08 21:43:51 [runtime_defaults.py:326] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(APIServer pid=6796) INFO 12-08 21:43:51 [kernel.py:1697] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(APIServer pid=6796) INFO 12-08 21:43:51 [vllm.py:1721] Cudagraph is disabled under eager mode
+(APIServer pid=6796) INFO 12-08 21:43:51 [compilation.py:322] Enabled custom fusions: norm_quant, act_quant
+(EngineCore pid=6834) INFO 12-08 21:44:03 [core.py:129] Initializing a V1 LLM engine (v1.3.1.dev0): model=/home/user/workspace/versions/vLLM-Pascal/models/text-only-35b/Qwen3.6-35B-A3B-abliterated-v4-Q8_0.gguf, dtype=torch.float16, tp=1, pp=6, dcp=1, max_seq_len=25000, kv_cache=auto, prefix_cache=False, chunked_prefill=True, spec=none
+(EngineCore pid=6834) INFO 12-08 21:44:03 [multiproc_executor.py:143] DP group leader: node_rank=0, node_rank_within_dp=0, master_addr=127.0.0.1, mq_connect_ip=<IP> (local), world_size=6, local_world_size=6
+INFO 12-08 21:44:13 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+INFO 12-08 21:44:13 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+(Worker pid=6856) INFO 12-08 21:44:14 [parallel_state.py:1913] world_size=6 rank=4 local_rank=4 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+(Worker pid=6859) INFO 12-08 21:44:14 [parallel_state.py:1913] world_size=6 rank=2 local_rank=2 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+INFO 12-08 21:44:14 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+(Worker pid=6857) INFO 12-08 21:44:14 [parallel_state.py:1913] world_size=6 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+INFO 12-08 21:44:14 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+(Worker pid=6861) INFO 12-08 21:44:14 [parallel_state.py:1913] world_size=6 rank=5 local_rank=5 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+INFO 12-08 21:44:15 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+(Worker pid=6858) INFO 12-08 21:44:15 [parallel_state.py:1913] world_size=6 rank=1 local_rank=1 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+INFO 12-08 21:44:15 [torch_utils.py:74] CUDA matmul precision policy: FP16/BF16 reduced-precision reductions and FP16 accumulation are disabled.
+(Worker pid=6860) INFO 12-08 21:44:15 [parallel_state.py:1913] world_size=6 rank=3 local_rank=3 distributed_init_method=tcp://127.0.0.1:46201 backend=nccl
+(Worker pid=6857) INFO 12-08 21:44:18 [pynccl.py:113] vLLM is using nccl==2.32.7
+(Worker pid=6857) INFO 12-08 21:44:21 [cuda_communicator.py:454] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'pp:0' out of potential backends: ['NCCL_SYMM_MEM', 'SM70_RING', 'HOST_REDUCE', 'QUICK_REDUCE', 'FLASHINFER', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].
+(Worker pid=6857) INFO 12-08 21:44:21 [parallel_state.py:2249] rank 0 in world size 6 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank 0, EPLB rank N/A
+(Worker pid=6857) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker pid=6857) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP0 pid=6857) INFO 12-08 21:44:36 [gpu_model_runner.py:11337] Starting to load model /home/user/workspace/versions/vLLM-Pascal/models/text-only-35b/Qwen3.6-35B-A3B-abliterated-v4-Q8_0.gguf...
+(Worker_PP0 pid=6857) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP3 pid=6860) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP3 pid=6860) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP2 pid=6859) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP2 pid=6859) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP4 pid=6856) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP4 pid=6856) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP5 pid=6861) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP5 pid=6861) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP5 pid=6861) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP2 pid=6859) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP3 pid=6860) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP4 pid=6856) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP1 pid=6858) [ERROR] `min_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP1 pid=6858) [ERROR] `max_frames` is part of Qwen3VLVideoProcessorInitKwargs, but not documented. Make sure to add it to the docstring of the function in /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/transformers/models/qwen3_vl/video_processing_qwen3_vl.py.
+(Worker_PP4 pid=6856) INFO 12-08 21:44:52 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP1 pid=6858) INFO 12-08 21:44:52 [utils.py:142] Hidden layers were unevenly partitioned: [6,7,7,7,7,6]. This can be manually overridden using the VLLM_PP_LAYER_PARTITION environment variable
+(Worker_PP0 pid=6857) INFO 12-08 21:44:53 [gdn_selector.py:194] Using Triton/FLA GDN prefill kernel (requested=auto, head_k_dim=128, model_dtype=torch.float16).
+(Worker_PP0 pid=6857) INFO 12-08 21:44:53 [qwen_gdn_linear_attn.py:1597] SM70 FlashQLA GDN decode route enabled.
+(Worker_PP0 pid=6857) INFO 12-08 21:44:53 [shared_experts.py:77] Disabling MoE shared_experts cuda stream for this layer via legacy Qwen3Next SM70 overlap gate.
+(Worker_PP4 pid=6856) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 4/6 loads 128 of 733 GGUF tensors
+(Worker_PP5 pid=6861) INFO 12-08 21:44:54 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP2 pid=6859) INFO 12-08 21:44:54 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP5 pid=6861) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 5/6 loads 111 of 733 GGUF tensors
+(Worker_PP0 pid=6857) INFO 12-08 21:44:54 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP2 pid=6859) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 2/6 loads 128 of 733 GGUF tensors
+(Worker_PP3 pid=6860) INFO 12-08 21:44:54 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP1 pid=6858) INFO 12-08 21:44:54 [cuda.py:427] Using AttentionBackendEnum.TRITON_ATTN backend.
+(Worker_PP0 pid=6857) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 0/6 loads 112 of 733 GGUF tensors
+(Worker_PP1 pid=6858) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 1/6 loads 128 of 733 GGUF tensors
+(Worker_PP3 pid=6860) INFO 12-08 21:44:54 [gguf_loader.py:519] PP stage 3/6 loads 131 of 733 GGUF tensors
+(Worker_PP5 pid=6861) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP5 pid=6861)   else torch.from_numpy(tensor.data)
+(Worker_PP0 pid=6857) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP0 pid=6857)   else torch.from_numpy(tensor.data)
+(Worker_PP1 pid=6858) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP1 pid=6858)   else torch.from_numpy(tensor.data)
+(Worker_PP4 pid=6856) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP4 pid=6856)   else torch.from_numpy(tensor.data)
+(Worker_PP3 pid=6860) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP3 pid=6860)   else torch.from_numpy(tensor.data)
+(Worker_PP2 pid=6859) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/model_executor/model_loader/gguf_adapters/qwen35_moe.py:138: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_numpy.cpp:213.)
+(Worker_PP2 pid=6859)   else torch.from_numpy(tensor.data)
+(Worker_PP5 pid=6861) INFO 12-08 21:49:17 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP5 pid=6861) INFO 12-08 21:49:17 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP0 pid=6857) INFO 12-08 21:49:41 [gpu_model_runner.py:11432] Model loading took 5.98 GiB memory and 276.071130 seconds
+(Worker_PP0 pid=6857) INFO 12-08 21:49:42 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP0 pid=6857) INFO 12-08 21:49:42 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP2 pid=6859) INFO 12-08 21:50:05 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP2 pid=6859) INFO 12-08 21:50:05 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP4 pid=6856) INFO 12-08 21:50:06 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP4 pid=6856) INFO 12-08 21:50:06 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP1 pid=6858) INFO 12-08 21:50:06 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP1 pid=6858) INFO 12-08 21:50:06 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP3 pid=6860) INFO 12-08 21:50:07 [interface.py:774] Setting attention block size to 1056 tokens to ensure that attention page size is >= mamba page size.
+(Worker_PP3 pid=6860) INFO 12-08 21:50:07 [interface.py:835] Padding mamba page size by 0.76% to ensure that mamba page size and attention page size are exactly equal.
+(Worker_PP1 pid=6858) WARNING 12-08 21:50:07 [kv_cache_utils.py:1559] Add 1 padding layers, may waste at most 20.00% KV cache memory
+(Worker_PP4 pid=6856) WARNING 12-08 21:50:07 [kv_cache_utils.py:1559] Add 1 padding layers, may waste at most 20.00% KV cache memory
+(Worker_PP3 pid=6860) INFO 12-08 21:50:07 [kv_cache_utils.py:1550] Using hybrid KV cache group size 2 for layer counts [1, 6]
+(Worker_PP3 pid=6860) WARNING 12-08 21:50:07 [kv_cache_utils.py:1559] Add 1 padding layers, may waste at most 100.00% KV cache memory
+(Worker_PP2 pid=6859) WARNING 12-08 21:50:07 [kv_cache_utils.py:1559] Add 1 padding layers, may waste at most 20.00% KV cache memory
+(Worker_PP0 pid=6857) INFO 12-08 21:50:15 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP3 pid=6860) INFO 12-08 21:50:16 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP1 pid=6858) INFO 12-08 21:50:16 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP4 pid=6856) INFO 12-08 21:50:16 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP2 pid=6859) INFO 12-08 21:50:16 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP0 pid=6857) INFO 12-08 21:50:17 [gpu_worker.py:988] Available KV cache memory: 1.42 GiB
+(Worker_PP0 pid=6857) INFO 12-08 21:50:17 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=6425418240 activation_peak=114327552 warmup_live=12241408 idle_reserved=44637184 non_torch=12582912 graph=0 kv=1520471860
+(Worker_PP3 pid=6860) INFO 12-08 21:50:18 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=7324530688 activation_peak=113541120 warmup_live=18598400 idle_reserved=38845952 non_torch=12582912 graph=0 kv=615788852
+(Worker_PP1 pid=6858) INFO 12-08 21:50:18 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=7319412224 activation_peak=112492544 warmup_live=16697856 idle_reserved=41670656 non_torch=12582912 graph=0 kv=623856436
+(Worker_PP2 pid=6859) INFO 12-08 21:50:18 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=7318691328 activation_peak=114065408 warmup_live=18205184 idle_reserved=36689920 non_torch=12582912 graph=0 kv=621497140
+(Worker_PP4 pid=6856) INFO 12-08 21:50:18 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=7318822400 activation_peak=113016832 warmup_live=17287680 idle_reserved=41670656 non_torch=12582912 graph=0 kv=623332148
+(Worker_PP5 pid=6861) INFO 12-08 21:50:18 [gpu_worker.py:838] The warm-up grew the device stack limit from 1024 to 1824 bytes; restored it before measuring the KV budget.
+(Worker_PP5 pid=6861) INFO 12-08 21:50:20 [gpu_worker.py:992] GPU startup budget bytes: requested=8085041972 weights=6961566208 activation_peak=112492544 warmup_live=17484288 idle_reserved=42214400 non_torch=14680064 graph=0 kv=978818868
+(EngineCore pid=6834) INFO 12-08 21:50:20 [core.py:306] Available KV cache memory per worker: 1.42 GiB, 0.58 GiB, 0.58 GiB, 0.57 GiB, 0.58 GiB, 0.91 GiB
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3316] GPU KV cache size: 131,481 tokens
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.0.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.1.linear_attn; MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.2.linear_attn; FullAttentionSpec x1 bs=1056 page=2162688 win=None ratio=None first=model.layers.3.self_attn.attn
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3332] Maximum concurrency for 25,000 tokens per request: 5.26x
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.8.linear_attn; MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.9.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.6.linear_attn; FullAttentionSpec x2 bs=1056 page=2162688 win=None ratio=None first=model.layers.7.self_attn.attn
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.16.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.13.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.14.linear_attn; FullAttentionSpec x2 bs=1056 page=2162688 win=None ratio=None first=model.layers.15.self_attn.attn
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.20.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.21.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.22.linear_attn; FullAttentionSpec x1 bs=1056 page=2162688 win=None ratio=None first=model.layers.23.self_attn.attn
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.28.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.29.linear_attn; MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.30.linear_attn; FullAttentionSpec x2 bs=1056 page=2162688 win=None ratio=None first=model.layers.27.self_attn.attn
+(EngineCore pid=6834) INFO 12-08 21:50:20 [kv_cache_utils.py:3318] KV pool: 142 blocks, 0.57 GiB, 4 groups: MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.36.linear_attn; MambaSpec x1 bs=25000 page=2162688 win=None ratio=None first=model.layers.37.linear_attn; MambaSpec x2 bs=25000 page=2162688 win=None ratio=None first=model.layers.34.linear_attn; FullAttentionSpec x2 bs=1056 page=2162688 win=None ratio=None first=model.layers.35.self_attn.attn
+(Worker_PP5 pid=6861) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP4 pid=6856) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP2 pid=6859) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP1 pid=6858) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP3 pid=6860) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP0 pid=6857) INFO 12-08 21:50:20 [utils.py:831] KV block zeroer: 2 segments, 4.1 MiB per block (skipped 0 host-backed layers; 0 host copy segments, 0 hot-cache owners)
+(Worker_PP4 pid=6856) INFO 12-08 21:50:20 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(Worker_PP1 pid=6858) INFO 12-08 21:50:20 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(Worker_PP2 pid=6859) INFO 12-08 21:50:20 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(Worker_PP3 pid=6860) INFO 12-08 21:50:20 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(Worker_PP0 pid=6857) INFO 12-08 21:50:20 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(Worker_PP5 pid=6861) INFO 12-08 21:50:21 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+(EngineCore pid=6834) INFO 12-08 21:50:21 [core.py:370] init engine (profile, create kv cache, warmup model) took 14.51 s
+(EngineCore pid=6834) INFO 12-08 21:50:38 [vllm.py:1454] Asynchronous scheduling is enabled.
+(EngineCore pid=6834) WARNING 12-08 21:50:38 [runtime_defaults.py:326] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore pid=6834) INFO 12-08 21:50:38 [kernel.py:1697] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+(EngineCore pid=6834) INFO 12-08 21:50:38 [vllm.py:1721] Cudagraph is disabled under eager mode
+(EngineCore pid=6834) INFO 12-08 21:50:38 [compilation.py:322] Enabled custom fusions: norm_quant, act_quant
+(APIServer pid=6796) INFO 12-08 21:50:38 [api_server.py:706] Supported tasks: ['generate']
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452] 
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452] ================ 1Cat-vLLM SM70 Ready ================
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   Model      : Qwen3.6-35B-A3B-Q8_0 (gguf, torch.float16, max_len=25000)
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   Hardware   : 6x NVIDIA P104-100 (8 GiB, pcie_no_p2p) | Host RAM 1.2/7.6 GiB
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   Parallel   : TP=1 PP=6 DCP=1 | Spec=off
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   KV & Sched : kv=auto, prefix_cache=False, decode_priority_phase=None
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   AutoProfile: generic_sm70 (0 defaults applied, admission=skipped)
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   AccelCheck : ready
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   OpenAI API : http://127.0.0.1:8087/v1
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   Status API : http://127.0.0.1:8087/v1/1cat/status
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452]   1Cat Studio: not detected (install onecat-studio or set ONECAT_STUDIO_PATH)
+(APIServer pid=6796) INFO 12-08 21:51:09 [api_server.py:452] ======================================================
+(APIServer pid=6796) WARNING 12-08 21:51:09 [model.py:1597] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.0, 'presence_penalty': 0.0, 'temperature': 1.0, 'top_k': 20, 'top_p': 0.95, 'min_p': 0.0}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=6796) INFO 12-08 21:51:11 [hf.py:621] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=6796) INFO 12-08 21:51:11 [api_server.py:710] Starting vLLM server on http://127.0.0.1:8087
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:37] Available routes are:
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /openapi.json, Methods: HEAD, GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /docs, Methods: HEAD, GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /docs/oauth2-redirect, Methods: HEAD, GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /redoc, Methods: HEAD, GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /, Methods: HEAD
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/sm70/acceleration, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/sm70/status, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/1cat/status, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /studio, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /ui, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /tokenize, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /detokenize, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /load, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /version, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /health, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /metrics, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/models, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /ping, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /ping, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /invocations, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/responses, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/completions, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: HEAD
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/messages, Methods: HEAD
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/messages, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /generative_scoring, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=6796) INFO 12-08 21:51:11 [launcher.py:46] Route: /v1/completions/render, Methods: POST
+(APIServer pid=6796) INFO:     Started server process [6796]
+(APIServer pid=6796) INFO:     Waiting for application startup.
+(APIServer pid=6796) INFO:     Application startup complete.
+(APIServer pid=6796) INFO:     127.0.0.1:60858 - "POST /v1/completions HTTP/1.1" 200 OK
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:43 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _zero_kv_blocks_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:43 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:43 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:44 [jit_monitor.py:103] Triton kernel JIT compilation during inference: moe_fused_mul_sum_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:44 [jit_monitor.py:103] Triton kernel JIT compilation during inference: reshape_and_cache_kernel_flash. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:07:45 [jit_monitor.py:103] Triton kernel JIT compilation during inference: kernel_unified_attention. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/distributed/parallel_state.py:1111: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_PP0 pid=6857)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+[rank0]:[W1208 23:07:45.278242493 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank1]:[W1208 23:07:45.292007471 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+(Worker_PP1 pid=6858) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/distributed/parallel_state.py:1111: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_PP1 pid=6858)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+[rank1]:[W1208 23:07:48.229613568 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank2]:[W1208 23:07:48.239074951 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+(Worker_PP2 pid=6859) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/distributed/parallel_state.py:1111: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_PP2 pid=6859)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+[rank2]:[W1208 23:07:51.867336854 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank3]:[W1208 23:07:51.876156214 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+(Worker_PP3 pid=6860) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/distributed/parallel_state.py:1111: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_PP3 pid=6860)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+[rank3]:[W1208 23:07:53.901416418 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank4]:[W1208 23:07:53.906195629 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+(Worker_PP4 pid=6856) /home/user/workspace/versions/vLLM-Pascal/.venv-pascal/lib/python3.13/site-packages/vllm/distributed/parallel_state.py:1111: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/torch-2.13-pascal/torch/csrc/utils/tensor_new.cpp:1556.)
+(Worker_PP4 pid=6856)   object_tensor = torch.frombuffer(pickle.dumps(obj), dtype=torch.uint8)
+[rank4]:[W1208 23:07:56.476583798 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+[rank5]:[W1208 23:07:56.479597512 ProcessGroupNCCL.cpp:4173] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 6.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
+(APIServer pid=6796) INFO 12-08 23:08:03 [loggers.py:274] Engine 000: Avg prompt throughput: 10.9 tokens/s, Avg generation throughput: 0.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:03 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _causal_conv1d_update_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) INFO 12-08 23:08:03 [qwen_gdn_linear_attn.py:382] SM70 fused sigmoid GDN mixed-QKV decode route enabled.
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:04 [jit_monitor.py:103] Triton kernel JIT compilation during inference: fused_sigmoid_gating_delta_rule_update_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:04 [jit_monitor.py:103] Triton kernel JIT compilation during inference: layer_norm_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:04 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _triton_mrope_forward. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:05 [jit_monitor.py:103] Triton kernel JIT compilation during inference: reduce_segments. This causes a latency spike; consider extending warmup to cover this shape/config.
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:05 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_single_req_no_pad_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=6796) INFO 12-08 23:08:13 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:53224 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:08:23 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:08:33 [loggers.py:274] Engine 000: Avg prompt throughput: 51.2 tokens/s, Avg generation throughput: 6.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:47278 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:08:43 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(Worker_PP0 pid=6857) WARNING 12-08 23:08:50 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _scatter_block_table_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=6796) INFO 12-08 23:08:53 [loggers.py:274] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 5.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:37050 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:09:03 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 7.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:09:13 [loggers.py:274] Engine 000: Avg prompt throughput: 204.8 tokens/s, Avg generation throughput: 2.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:09:23 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:40700 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:09:33 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:09:43 [loggers.py:274] Engine 000: Avg prompt throughput: 409.6 tokens/s, Avg generation throughput: 4.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:59596 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:09:53 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:10:03 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:10:23 [loggers.py:274] Engine 000: Avg prompt throughput: 819.0 tokens/s, Avg generation throughput: 6.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:55446 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:10:33 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:10:43 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.1%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:11:23 [loggers.py:274] Engine 000: Avg prompt throughput: 1638.4 tokens/s, Avg generation throughput: 5.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 13.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:55906 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:11:33 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:11:43 [loggers.py:274] Engine 000: Avg prompt throughput: 12.8 tokens/s, Avg generation throughput: 7.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:54388 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:11:53 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:12:03 [loggers.py:274] Engine 000: Avg prompt throughput: 51.2 tokens/s, Avg generation throughput: 7.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:34130 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:12:13 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:12:23 [loggers.py:274] Engine 000: Avg prompt throughput: 102.4 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:33632 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:12:33 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:12:43 [loggers.py:274] Engine 000: Avg prompt throughput: 204.8 tokens/s, Avg generation throughput: 3.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:12:53 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:57422 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:13:03 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:13:13 [loggers.py:274] Engine 000: Avg prompt throughput: 409.6 tokens/s, Avg generation throughput: 6.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:52028 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:13:23 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 6.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:13:33 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.4%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:13:43 [loggers.py:274] Engine 000: Avg prompt throughput: 819.2 tokens/s, Avg generation throughput: 0.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:13:53 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 8.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO:     127.0.0.1:44390 - "POST /v1/completions HTTP/1.1" 200 OK
+(APIServer pid=6796) INFO 12-08 23:14:03 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 4.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:14:13 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.8%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:14:43 [loggers.py:274] Engine 000: Avg prompt throughput: 1638.0 tokens/s, Avg generation throughput: 0.3 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 13.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:14:53 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 7.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 13.5%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:15:03 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 5.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
+(APIServer pid=6796) INFO 12-08 23:15:13 [loggers.py:274] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Warm blocks: 0/0, Prefix cache hit rate: 0.0%
